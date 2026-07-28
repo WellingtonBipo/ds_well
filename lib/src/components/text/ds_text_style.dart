@@ -66,6 +66,11 @@ final class const DsTextStyle(
   );
 
   TextStyle _toTextStyle() => toTextStyle().copyWith(decoration: .none);
+
+  DsTextStyle copyWith({FontWeight? fontWeight}) => DsTextStyle(
+    fontSize,
+    fontWeight ?? this.fontWeight,
+  );
 }
 
 @DsThemePreview(group: 'DsTextStyle')

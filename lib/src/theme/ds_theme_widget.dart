@@ -85,9 +85,18 @@ class DsThemeWidgetState extends State<DsThemeWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final finalChild = widget.builder != null
+    var finalChild = widget.builder != null
         ? Builder(builder: widget.builder!)
         : widget.child ?? const SizedBox();
+
+    finalChild = ValueListenableBuilder(
+      valueListenable: loadingNotifier,
+      child: finalChild,
+      builder: (context, value, child) => DsLoading.overlay(
+        show: value,
+        child: child,
+      ),
+    );
 
     if (_parentTheme != null) return finalChild;
     return _InheritedNotifier(

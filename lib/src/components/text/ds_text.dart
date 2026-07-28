@@ -8,7 +8,7 @@ import 'package:utils_well/utils_well.dart';
 
 class DsText extends StatelessWidget {
   const new(
-    String this.data, {
+    String? data, {
     this.softWrap,
     TextOverflow? overflow,
     this.textAlign,
@@ -18,7 +18,8 @@ class DsText extends StatelessWidget {
     this.style,
     this.state,
     super.key,
-  }) : overflow =
+  }) : data = data ?? '',
+       overflow =
            overflow ?? ((softWrap ?? false) ? TextOverflow.ellipsis : null),
        childrenData = null;
 
