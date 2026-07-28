@@ -1,6 +1,5 @@
 import 'package:ds_well/src/components/text/ds_text.dart';
 import 'package:ds_well/src/theme/ds_theme.dart';
-import 'package:ds_well/src/theme/ds_theme_preview.dart';
 import 'package:flutter/widgets.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 

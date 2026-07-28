@@ -1,5 +1,4 @@
 import 'package:ds_well/src/theme/ds_theme.dart';
-import 'package:ds_well/src/theme/ds_theme_preview.dart';
 import 'package:ds_well/src/utils/color_extension.dart';
 import 'package:flutter/material.dart' show Switch;
 import 'package:flutter/widgets.dart';

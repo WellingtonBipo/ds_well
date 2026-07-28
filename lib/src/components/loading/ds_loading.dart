@@ -1,8 +1,9 @@
 import 'package:ds_well/src/components/button/ds_button.dart';
 import 'package:ds_well/src/theme/ds_theme.dart';
-import 'package:ds_well/src/theme/ds_theme_preview.dart';
 import 'package:flutter/material.dart' show Theme, CircularProgressIndicator;
 import 'package:flutter/widgets.dart';
+
+export 'package:ds_well/src/theme/components/ds_loading_theme.dart';
 
 class DsLoading extends StatelessWidget {
   const DsLoading({super.key})

@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:ds_well/src/theme/components/ds_check_box_theme.dart';
 import 'package:ds_well/src/theme/components/ds_loading_theme.dart';
 import 'package:ds_well/src/theme/components/ds_switch_theme.dart';
 import 'package:ds_well/src/theme/components/ds_text_theme.dart';
@@ -10,6 +11,7 @@ class const DsThemeComponents({
   final DsButtonTheme button = const DsButtonTheme(),
   final DsSwitchTheme switchBtn = const DsSwitchTheme(),
   final DsLoadingTheme loading = const DsLoadingTheme(),
+  final DsCheckBoxTheme checkBox = const DsCheckBoxTheme(),
 });
 
 class const DsThemeComponentsEffective({
@@ -17,6 +19,7 @@ class const DsThemeComponentsEffective({
   required final DsButtonThemeEffective button,
   required final DsSwitchThemeEffective switchBtn,
   required final DsLoadingThemeEffective loading,
+  required final DsCheckBoxThemeEffective checkBox,
 }) {
   static DsThemeComponentsEffective defaults(
     ({Color brand1, Color? brand2, Brightness brightness}) configs,
@@ -27,6 +30,7 @@ class const DsThemeComponentsEffective({
         button: DsButtonThemeEffective.defaults(configs),
         switchBtn: DsSwitchThemeEffective.defaults(configs),
         loading: DsLoadingThemeEffective.defaults(configs),
+        checkBox: DsCheckBoxThemeEffective.defaults(configs),
       ),
   }[configs.brightness]!;
 
@@ -38,5 +42,6 @@ class const DsThemeComponentsEffective({
     button: button.mergeWith(components?.button),
     switchBtn: switchBtn.mergeWith(components?.switchBtn),
     loading: loading.mergeWith(components?.loading),
+    checkBox: checkBox.mergeWith(components?.checkBox),
   );
 }
