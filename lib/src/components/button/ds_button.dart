@@ -266,15 +266,14 @@ class DsButtonDecoration {
   final BoxDecoration boxDecoration;
 }
 
-@DsThemePreview(group: 'DsButton')
-Widget dsButtonPreview() => Column(
-  spacing: 20,
-  children: [
-    _Group(.text),
-    _Group(.outlined),
-    _Group(.filled),
-  ],
-);
+@DsThemePreview(group: 'DsButton', name: 'Text')
+Widget dsButtonPreview() => _Group(.text);
+
+@DsThemePreview(group: 'DsButton', name: 'Outlined')
+Widget dsButtonPreview2() => _Group(.outlined);
+
+@DsThemePreview(group: 'DsButton', name: 'Filled')
+Widget dsButtonPreview3() => _Group(.filled);
 
 class _Group extends StatelessWidget {
   const _Group(this.type);
@@ -285,25 +284,25 @@ class _Group extends StatelessWidget {
   Widget build(BuildContext context) {
     Widget row([DsButtonState? state]) => Row(
       spacing: 10,
+      mainAxisSize: MainAxisSize.max,
       children: [
         Expanded(
-          child: DsButton(type: type, text: 'Enabled', state: state),
+          child: DsButton(type: type, text: 'Normal', state: state),
         ),
         Expanded(
           child: DsButton(
             type: type,
-            text: 'Enabled',
+            text: 'Danger',
             state: state,
             isDanger: true,
           ),
         ),
       ],
     );
+
     return Column(
-      crossAxisAlignment: .start,
       spacing: 10,
       children: [
-        DsText(type.name.toUpperCase()),
         row(),
         row(.loading),
         row(.disabled),

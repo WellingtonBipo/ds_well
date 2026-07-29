@@ -5,3 +5,5 @@ devtools_options.yaml
 
 # FVM Version Cache
 .fvm/
+# Widget Preview related
+.widget_preview/

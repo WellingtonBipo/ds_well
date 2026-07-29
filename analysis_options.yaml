@@ -2,3 +2,19 @@ include: package:flutter_lints/flutter.yaml
 
 formatter:
   trailing_commas: preserve
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+    - example/build/**
+    - example/android/**
+    - example/ios/**
+    - example/web/**
+    - example/windows/**
+    - example/macos/**
+    - example/linux/**

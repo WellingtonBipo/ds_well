@@ -52,7 +52,7 @@ class DsCheckBox extends StatelessWidget {
 
 @DsThemePreview(group: 'DsCheckBox')
 Widget dsCheckBoxPreview() {
-  bool? value = false;
+  bool? value = true;
   return StatefulBuilder(
     builder: (context, setState) {
       return Row(

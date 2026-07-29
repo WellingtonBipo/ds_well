@@ -129,7 +129,7 @@ WidgetBuilder dsShimmer() =>
           DsShimmer.keep(child: DsText('shimmer')),
           DsText('shimmer'),
           Container(
-            width: DsThemePreview.minWidth,
+            width: DsThemePreview.minWidthK,
             height: 20,
             color: DsTheme.of(context).background.secondary,
           ),

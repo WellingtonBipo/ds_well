@@ -82,10 +82,12 @@ class DsText extends StatelessWidget {
         style: _toTextStyle(context),
       );
     }
+
     final shimmerEnabled = switch (state) {
       null || DsTextState.normal => false,
       DsTextState.loading => true,
     };
+
     return DsShimmer(enabled: shimmerEnabled, child: child);
   }
 
@@ -112,19 +114,16 @@ enum DsTextState { normal, loading }
 
 @DsThemePreview(group: 'DsText')
 WidgetBuilder dsTextPreview() =>
-    (context) => SizedBox(
-      width: 200,
-      child: Column(
-        children: [
-          DsText('Text', style: .title1),
-          DsText('Text', style: .title1, state: .loading),
-          DsText(
-            List.generate(10, (i) => 'a' * (i + 1)).join(' '),
-            style: .title1,
-            overflow: .ellipsis,
-            maxLines: 2,
-            textAlign: .right,
-          ),
-        ],
-      ),
+    (context) => Column(
+      children: [
+        DsText('Text', style: .title1),
+        DsText('Text', style: .title1, state: .loading),
+        DsText(
+          List.generate(10, (i) => 'a' * (i + 1)).join(' '),
+          style: .title1,
+          overflow: .ellipsis,
+          maxLines: 2,
+          textAlign: .right,
+        ),
+      ],
     );

@@ -1,3 +1,7 @@
 {
-  "dart.flutterSdkPath": ".fvm/versions/flutter-3.45-candidate.0"
+  "dart.flutterSdkPath": ".fvm/versions/3.47.0-0.2.pre",
+  "cSpell.words": [
+    "cupertino",
+    "skeletonizer"
+  ]
 }
