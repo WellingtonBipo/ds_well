@@ -1,6 +1,7 @@
 import 'package:ds_well/src/components/button/ds_button.dart';
 import 'package:ds_well/src/theme/ds_theme.dart';
-import 'package:flutter/material.dart' show Theme, CircularProgressIndicator;
+import 'package:material_ui/material_ui.dart'
+    show Theme, CircularProgressIndicator;
 import 'package:flutter/widgets.dart';
 
 export 'package:ds_well/src/theme/components/ds_loading_theme.dart';

@@ -7,3 +7,4 @@ devtools_options.yaml
 .fvm/
 # Widget Preview related
 .widget_preview/
+build/

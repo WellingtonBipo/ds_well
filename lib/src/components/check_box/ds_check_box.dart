@@ -1,6 +1,7 @@
 import 'package:ds_well/src/theme/ds_theme.dart';
 import 'package:ds_well/src/utils/color_extension.dart';
-import 'package:flutter/material.dart' show Checkbox, VisualDensity, Material;
+import 'package:material_ui/material_ui.dart'
+    show Checkbox, VisualDensity, Material;
 import 'package:flutter/widgets.dart';
 
 export 'package:ds_well/src/theme/components/ds_check_box_theme.dart';
