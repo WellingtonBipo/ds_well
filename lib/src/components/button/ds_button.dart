@@ -162,7 +162,7 @@ class _DsButtonState extends State<DsButton>
       context,
       text: widget.text,
     );
-    final textHeight = textSize.height;
+    final textHeight = textSize.height * (widget.state == .loading ? 1.15 : 1);
     return GestureDetector(
       behavior: .opaque,
       onTapDown: (_) {
@@ -282,19 +282,32 @@ class _Group extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget row([DsButtonState? state]) => Row(
+    Widget row(String name, bool isDanger) => Row(
       spacing: 10,
       mainAxisSize: MainAxisSize.max,
       children: [
         Expanded(
-          child: DsButton(type: type, text: 'Normal', state: state),
+          child: DsButton(
+            type: type,
+            text: 'Enabled',
+            state: .enabled,
+            isDanger: isDanger,
+          ),
         ),
         Expanded(
           child: DsButton(
             type: type,
-            text: 'Danger',
-            state: state,
-            isDanger: true,
+            text: 'Loading',
+            state: .loading,
+            isDanger: isDanger,
+          ),
+        ),
+        Expanded(
+          child: DsButton(
+            type: type,
+            text: 'Disabled',
+            state: .disabled,
+            isDanger: isDanger,
           ),
         ),
       ],
@@ -303,9 +316,8 @@ class _Group extends StatelessWidget {
     return Column(
       spacing: 10,
       children: [
-        row(),
-        row(.loading),
-        row(.disabled),
+        row('Normal', false),
+        row('Danger', true),
       ],
     );
   }
