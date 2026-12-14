@@ -1,5 +1,6 @@
 {
   "dart.flutterSdkPath": ".fvm/versions/3.50.1",
+  "dart.flutterWidgetPreviewLogFile": "widget-preview.log",
   "cSpell.words": [
     "cupertino",
     "skeletonizer"

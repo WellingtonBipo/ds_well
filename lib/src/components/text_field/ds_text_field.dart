@@ -1,51 +1,37 @@
 import 'package:ds_well/src/components/button/ds_button.dart';
 import 'package:ds_well/src/components/icon_button/ds_icon_button.dart';
+import 'package:ds_well/src/components/shimmer/ds_shimmer.dart';
 import 'package:ds_well/src/components/text/ds_text.dart';
 import 'package:ds_well/src/components/text/ds_text_style.dart';
 import 'package:ds_well/src/theme/ds_theme.dart';
 import 'package:easy_mask/easy_mask.dart';
-import 'package:flutter/cupertino.dart' show CupertinoTextField, CupertinoIcons;
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show CupertinoTextField, CupertinoIcons;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-class DsTextField extends StatefulWidget {
-  const DsTextField({
-    this.label,
-    this.hintText,
-    this.focusNode,
-    this.controller,
-    this.onChanged,
-    this.onSubmitted,
-    this.keyboardType,
-    this.autofillHints,
-    this.obscureTextInitial,
-    this.textCapitalization,
-    this.inputFormatters,
-    this.onTap,
-    this.minLines,
-    this.maxLines = 1,
-    this.readOnly = false,
-    this.enableSuggestions = true,
-    super.key,
-  });
-
-  final String? label;
-  final String? hintText;
-  final FocusNode? focusNode;
-  final TextEditingController? controller;
-  final ValueChanged<String>? onChanged;
-  final TextInputType? keyboardType;
-  final bool? obscureTextInitial;
-  final ValueChanged<String>? onSubmitted;
-  final Iterable<String>? autofillHints;
-  final TextCapitalization? textCapitalization;
-  final List<DsTextFieldInputFormatter>? inputFormatters;
-  final bool readOnly;
-  final bool enableSuggestions;
-  final void Function()? onTap;
-  final int? minLines;
-  final int? maxLines;
-
+class const DsTextField({
+  final String? label,
+  final String? hintText,
+  final String? text,
+  final FocusNode? focusNode,
+  final TextEditingController? controller,
+  final ValueChanged<String>? onChanged,
+  final ValueChanged<String>? onSubmitted,
+  final TextInputType? keyboardType,
+  final Iterable<String>? autofillHints,
+  final bool? obscureTextInitial,
+  final TextCapitalization? textCapitalization,
+  final List<DsTextFieldInputFormatter>? inputFormatters,
+  final void Function()? onTap,
+  final int? minLines,
+  final int? maxLines = 1,
+  final bool enabled = true,
+  final bool readOnly = false,
+  final bool enableSuggestions = true,
+  final bool loading = false,
+  super.key,
+}) extends StatefulWidget {
   static final kLabelStyle = DsTextStyle.subHeadline.copyWith(
     fontWeight: .w500,
   );
@@ -66,7 +52,7 @@ class _DsTextFieldState extends State<DsTextField> {
   @override
   void initState() {
     super.initState();
-    _controller = widget.controller ?? _TextEditingController();
+    _controller = widget.controller ?? _TextEditingController(widget.text);
   }
 
   @override
@@ -88,33 +74,59 @@ class _DsTextFieldState extends State<DsTextField> {
           .enabled,
           null,
         );
-        return CupertinoTextField(
-          focusNode: widget.focusNode,
-          controller: _controller,
-          placeholder: widget.hintText,
-          readOnly: widget.readOnly,
-          onTap: widget.onTap,
-          keyboardType: widget.keyboardType,
-          keyboardAppearance: theme.brightness,
-          onChanged: widget.onChanged,
-          onSubmitted: widget.onSubmitted,
-          enableSuggestions: widget.enableSuggestions,
-          autocorrect: widget.enableSuggestions,
-          autofillHints: widget.autofillHints,
-          textCapitalization: widget.textCapitalization ?? .sentences,
-          inputFormatters: widget.inputFormatters,
-          minLines: widget.minLines,
-          maxLines: widget.maxLines,
-          obscureText: obscureText ?? false,
-          suffix: widget.readOnly ? null : _Suffix(() => this),
-          padding: DsTextField.kPadding,
-          style: DsTextField.kTextStyle._ts(
-            theme.components.text.grades.primary,
-          ),
-          placeholderStyle: DsTextField.kTextStyle._ts(
-            theme.components.text.grades.primary.withAlpha(150),
-          ),
-          decoration: decoration.boxDecoration,
+        return Stack(
+          children: [
+            CupertinoTextField(
+              focusNode: widget.focusNode,
+              controller: _controller,
+              placeholder: widget.hintText,
+              readOnly: widget.readOnly || !widget.enabled || widget.loading,
+              enabled: !widget.loading,
+              onTap: widget.onTap,
+              keyboardType: widget.keyboardType,
+              keyboardAppearance: theme.brightness,
+              onChanged: widget.onChanged,
+              onSubmitted: widget.onSubmitted,
+              enableSuggestions: widget.enableSuggestions,
+              autocorrect: widget.enableSuggestions,
+              autofillHints: widget.autofillHints,
+              textCapitalization: widget.textCapitalization ?? .sentences,
+              inputFormatters: widget.inputFormatters,
+              minLines: widget.minLines,
+              maxLines: widget.maxLines,
+              obscureText: obscureText ?? false,
+              suffix: widget.readOnly || !widget.enabled || widget.loading
+                  ? null
+                  : _Suffix(() => this),
+              padding: DsTextField.kPadding,
+              style: _ts(
+                theme.components.text.grades.primary,
+              ),
+              placeholderStyle: _ts(
+                theme.components.text.grades.primary.withAlpha(150),
+              ),
+              decoration: decoration.boxDecoration,
+            ),
+            if (widget.loading)
+              Positioned.fill(
+                child: Container(
+                  alignment: Alignment.centerLeft,
+                  padding: DsTextField.kPadding,
+                  child: DsShimmer(
+                    child: SizedBox(
+                      width: double.infinity,
+                      height: double.infinity,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: theme.components.text.grades.primary,
+                          borderRadius: BorderRadius.circular(100),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
         );
       },
     );
@@ -131,13 +143,15 @@ class _DsTextFieldState extends State<DsTextField> {
       ],
     );
   }
-}
 
-extension on DsTextStyle {
   TextStyle _ts(Color color) => .new(
-    fontSize: fontSize,
-    fontWeight: fontWeight,
-    color: color,
+    fontSize: DsTextField.kTextStyle.fontSize,
+    fontWeight: DsTextField.kTextStyle.fontWeight,
+    color: widget.loading
+        ? const Color.fromARGB(0, 0, 0, 0)
+        : widget.enabled
+        ? color
+        : color.withAlpha(100),
   );
 }
 
@@ -206,7 +220,9 @@ class _Suffix extends StatelessWidget {
   }
 }
 
-class _TextEditingController extends TextEditingController {}
+class _TextEditingController([String? text]) extends TextEditingController {
+  this : super(text: text);
+}
 
 final _anyNotNumbers = RegExp('(?![0-9]).');
 
@@ -357,7 +373,9 @@ Widget preview() {
     children: [
       DsTextField(label: 'Label'),
       DsTextField(hintText: 'Hint text'),
-      DsTextField(hintText: 'readOnly', readOnly: true),
+      DsTextField(text: 'readOnly', readOnly: true),
+      DsTextField(text: 'disabled', enabled: false),
+      DsTextField(text: 'loading', loading: true),
       DsTextField(
         hintText: 'obscureText',
         obscureTextInitial: true,

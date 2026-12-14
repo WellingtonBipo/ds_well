@@ -83,13 +83,13 @@ class DsText extends StatelessWidget {
       );
     }
 
-    final shimmerEnabled = switch (state) {
-      null || DsTextState.normal => false,
-      DsTextState.loading => true,
-    };
-
     return DsShimmer(enabled: shimmerEnabled, child: child);
   }
+
+  bool get shimmerEnabled => switch (state) {
+    null || DsTextState.normal => false,
+    DsTextState.loading => true,
+  };
 
   TextStyle _toTextStyle(
     BuildContext context, [
@@ -100,7 +100,7 @@ class DsText extends StatelessWidget {
     final theme = DsTheme.of(context).components.text;
     final s = otherStyle ?? style ?? theme.style;
     return TextStyle(
-      fontSize: s.fontSize,
+      fontSize: s.fontSize * (shimmerEnabled ? 1.4 : 1),
       fontWeight: s.fontWeight,
       color:
           (otherColor ??

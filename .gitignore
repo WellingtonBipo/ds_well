@@ -8,3 +8,4 @@ devtools_options.yaml
 # Widget Preview related
 .widget_preview/
 build/
+widget-preview.log

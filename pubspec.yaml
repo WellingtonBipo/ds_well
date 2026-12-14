@@ -12,11 +12,13 @@ dependencies:
   utils_well:
     git:
       url: https://github.com/WellingtonBipo/utils_well.git
+      
   cupertino_icons: ^1.0.9
   skeletonizer: ^2.1.3
   shared_preferences: ^2.5.5
   easy_mask: ^2.0.1
   material_ui: ^1.13.0
+  cupertino_ui: ^1.1.8
 
 dev_dependencies:
   flutter_test:
