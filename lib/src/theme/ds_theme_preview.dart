@@ -31,8 +31,6 @@ final class const DsThemePreview({
     return b.build();
   }
 
-  // var _count = 0;
-
   Widget _wrapper(Widget child) {
     return Container(
       clipBehavior: .hardEdge,

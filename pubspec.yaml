@@ -1,6 +1,6 @@
 name: ds_well
 description: "A new Flutter module project."
-version: 1.0.0+1
+version: 1.0.0
 publish_to: none
 
 environment:
@@ -9,9 +9,11 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+
   utils_well:
     git:
       url: https://github.com/WellingtonBipo/utils_well.git
+    version: ^1.1.9
       
   cupertino_icons: ^1.0.9
   skeletonizer: ^2.1.3
