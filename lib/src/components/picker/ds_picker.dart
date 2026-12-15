@@ -110,7 +110,7 @@ extension on FixedExtentScrollController {
 }
 
 @DsThemePreview(group: 'DsPicker')
-Widget preview() {
+Widget dsPickerPreview() {
   return SizedBox(
     height: 80,
     child: DsPicker(

@@ -10,6 +10,7 @@ final class const DsThemePreview({
   final String? _group,
   super.name,
   final DsThemeMode? mode,
+  final EdgeInsets? margin,
   final double? minWidth = minWidthK,
 }) extends Preview {
   //
@@ -36,7 +37,7 @@ final class const DsThemePreview({
   Widget _wrapper(Widget child) {
     return Container(
       clipBehavior: .hardEdge,
-      margin: const EdgeInsets.only(bottom: 8),
+      margin: margin ?? const EdgeInsets.only(bottom: 8),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
       ),

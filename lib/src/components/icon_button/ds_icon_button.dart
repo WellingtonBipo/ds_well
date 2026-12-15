@@ -4,49 +4,65 @@ import 'package:flutter/cupertino.dart' show CupertinoButton;
 import 'package:material_ui/material_ui.dart'
     show Icons, CircularProgressIndicator;
 import 'package:flutter/widgets.dart';
+import 'package:utils_well/utils_well.dart';
 
-class DsIconButton extends StatelessWidget {
-  const DsIconButton({
-    required this.icon,
-    this.onTap,
-    this.color,
-    double? size,
-    DsIconButtonState? state,
-    EdgeInsets? padding,
-    super.key,
-  }) : size = size ?? 22,
-       padding = padding ?? const .all(20),
-       state = state ?? .enabled;
+class const DsIconButton({
+  required final IconData icon,
+  final VoidCallback? onTap,
+  final Color? color,
+  final double? size,
+  final EdgeInsets? padding,
+  DsIconButtonState? state,
+  super.key,
+}) extends StatelessWidget {
+  this : state = state ?? .enabled;
 
-  final IconData icon;
-  final double size;
-  final VoidCallback? onTap;
-  final EdgeInsets padding;
-  final Color? color;
   final DsIconButtonState state;
+
+  static Size totalSize(
+    BuildContext context, {
+    double? size,
+    EdgeInsets? padding,
+  }) => DsTheme.of(context).components.iconButton.let(
+    (e) {
+      final p = padding ?? e.padding;
+      return Size(
+        p.left + (size ?? e.size) + p.right,
+        p.top + (size ?? e.size) + p.bottom,
+      );
+    },
+  );
 
   @override
   Widget build(BuildContext context) {
+    final theme = DsTheme.of(context).components.iconButton;
+    final color = this.color ?? theme.color;
+    final size = this.size ?? theme.size;
+    final padding = this.padding ?? theme.padding;
     return CupertinoButton(
       onPressed: state != .enabled ? null : () => onTap?.call(),
       padding: padding,
       sizeStyle: .small,
       alignment: .center,
       child: state == .loading
-          ? SizedBox.square(
-              dimension: size * 0.75,
-              child: CircularProgressIndicator(
-                strokeWidth: 1.75,
-                color: DsTheme.of(context).brand1,
-              ),
-            )
+          ? () {
+              final s = size * 0.75;
+              return Container(
+                width: size,
+                height: size,
+                alignment: Alignment.center,
+                child: SizedBox.square(
+                  dimension: s,
+                  child: CircularProgressIndicator(
+                    strokeWidth: s * .13,
+                    color: color,
+                  ),
+                ),
+              );
+            }()
           : DsIcon(
               icon,
-              color:
-                  color ??
-                  (state == .enabled
-                      ? DsTheme.of(context).brand1
-                      : DsTheme.of(context).brand1.withAlpha(100)),
+              color: (state == .enabled ? color : color.withAlpha(100)),
               size: size,
               applyTextScaling: false,
             ),
@@ -57,24 +73,36 @@ class DsIconButton extends StatelessWidget {
 enum DsIconButtonState { enabled, disabled, loading }
 
 @DsThemePreview(group: 'DsIconButton')
-Widget preview() {
+Widget dsIconButtonPreview() {
   final icon = Icons.flutter_dash;
   return Column(
+    spacing: 5,
     children: [
       Row(
-        mainAxisAlignment: .center,
-        children: [
-          DsIconButton(icon: icon, state: .enabled),
-          DsIconButton(icon: icon, state: .disabled),
-          DsIconButton(icon: icon, state: .loading),
-        ],
-      ),
-      Row(
+        spacing: 5,
         mainAxisAlignment: .center,
         children: [
           DsIconButton(icon: icon, size: 15),
           DsIconButton(icon: icon),
           DsIconButton(icon: icon, size: 30),
+        ],
+      ),
+      Row(
+        spacing: 5,
+        mainAxisAlignment: .center,
+        children: [
+          DsIconButton(icon: icon, size: 15, state: .disabled),
+          DsIconButton(icon: icon, state: .disabled),
+          DsIconButton(icon: icon, size: 30, state: .disabled),
+        ],
+      ),
+      Row(
+        spacing: 5,
+        mainAxisAlignment: .center,
+        children: [
+          DsIconButton(icon: icon, size: 15, state: .loading),
+          DsIconButton(icon: icon, state: .loading),
+          DsIconButton(icon: icon, size: 30, state: .loading),
         ],
       ),
     ],

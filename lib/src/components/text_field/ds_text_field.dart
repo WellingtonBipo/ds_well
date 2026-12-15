@@ -367,7 +367,7 @@ class _DsTextFieldInputFormatterPhone extends DsTextFieldInputFormatter {
 }
 
 @DsThemePreview(group: 'DsTextField')
-Widget preview() {
+Widget dsTextFieldPreview() {
   return Column(
     spacing: 15,
     children: [

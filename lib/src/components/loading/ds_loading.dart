@@ -71,7 +71,7 @@ ValueNotifier<bool> get loadingNotifier => _show;
 final _show = ValueNotifier(false);
 
 @DsThemePreview(group: 'DsLoading')
-Widget preview() {
+Widget dsLoadingPreview() {
   return Padding(
     padding: const EdgeInsets.all(8.0),
     child: Column(

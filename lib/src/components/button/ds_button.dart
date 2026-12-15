@@ -1,3 +1,4 @@
+import 'package:ds_well/src/components/scaffold/ds_scaffold.dart';
 import 'package:ds_well/src/components/text/ds_text.dart';
 import 'package:ds_well/src/components/text/ds_text_style.dart';
 import 'package:ds_well/src/theme/ds_theme.dart';
@@ -13,47 +14,44 @@ class DsButton extends StatefulWidget {
     this.onTap,
     this.padding,
     this.leading,
-    DsButtonState? state,
+    this.state,
     this.isDanger,
     this.expand = true,
     super.key,
-  }) : state = state ?? _kState;
+  });
 
   const new text({
     required this.text,
     this.onTap,
     this.padding,
-    DsButtonState? state,
+    this.state,
     this.isDanger,
     this.expand = true,
     super.key,
   }) : type = .text,
-       leading = null,
-       state = state ?? _kState;
+       leading = null;
 
   const new filled({
     required this.text,
     this.onTap,
     this.padding,
     this.leading,
-    DsButtonState? state,
+    this.state,
     this.isDanger,
     this.expand = true,
     super.key,
-  }) : type = .filled,
-       state = state ?? _kState;
+  }) : type = .filled;
 
   const new outlined({
     required this.text,
     this.onTap,
     this.padding,
     this.leading,
-    DsButtonState? state,
+    this.state,
     this.isDanger,
     this.expand = true,
     super.key,
-  }) : type = .outlined,
-       state = state ?? _kState;
+  }) : type = .outlined;
 
   final String text;
   final EdgeInsets? padding;
@@ -61,10 +59,8 @@ class DsButton extends StatefulWidget {
   final DsButtonType type;
   final bool expand;
   final Widget? leading;
-  final DsButtonState state;
+  final DsButtonState? state;
   final bool? isDanger;
-
-  static const _kState = DsButtonState.enabled;
 
   static DsButtonDecoration kDecoration(
     BuildContext context,
@@ -133,6 +129,8 @@ class _DsButtonState extends State<DsButton>
     reverseDuration: Duration(milliseconds: 100),
   );
 
+  LoadingListener? _scaffoldLoadingListener;
+
   Animation<Color?> get _onTapEffect => _onTapEffectController.drive(
     ColorTween(
       begin: Color.fromARGB(0, 213, 213, 213),
@@ -141,28 +139,57 @@ class _DsButtonState extends State<DsButton>
   );
 
   @override
+  void initState() {
+    super.initState();
+    _initLoadingListener();
+  }
+
+  @override
+  void didUpdateWidget(covariant DsButton oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _scaffoldLoadingListener?.removeListener(_listenLoading);
+    _initLoadingListener();
+  }
+
+  @override
   void dispose() {
     _onTapEffectController.dispose();
+    _scaffoldLoadingListener?.removeListener(_listenLoading);
     super.dispose();
   }
 
+  void _initLoadingListener() {
+    _scaffoldLoadingListener = DsScaffoldBottomWidget.loadingListenerOf(
+      context,
+    );
+    _scaffoldLoadingListener?.addListener(_listenLoading);
+  }
+
+  void _listenLoading() => setState(() {});
+
   bool get isEnabled => widget.state == .enabled;
 
-  bool get isLoading => widget.state == .loading;
+  bool get isLoading {
+    if (widget.state != null) return widget.state == .loading;
+    return (_scaffoldLoadingListener?.loadingType == .bottomWidget &&
+        (_scaffoldLoadingListener?.isLoading ?? false) &&
+        widget.type ==
+            DsTheme.of(context)
+                .components
+                .scaffold
+                .bottomButtonTypeWhenLoading);
+  }
 
   @override
   Widget build(BuildContext context) {
     final decoration = DsButton.kDecoration(
       context,
       widget.type,
-      widget.state,
+      widget.state ?? .enabled,
       widget.isDanger,
     );
-    final textSize = DsTextStyle.body.textWidgetSize(
-      context,
-      text: widget.text,
-    );
-    final textHeight = textSize.height * (widget.state == .loading ? 1.15 : 1);
+    final textSize = DsTextStyle.body.textWidgetSize(context);
+    final textHeight = textSize.height;
     return GestureDetector(
       behavior: .opaque,
       onTapDown: (_) {
@@ -234,7 +261,7 @@ class _Content extends StatelessWidget {
             style: .body,
           )
         : SizedBox.square(
-            dimension: textHeight,
+            dimension: textHeight * 1.16,
             child: CircularProgressIndicator(
               strokeWidth: 1.75,
               color: decoration.loadingColor,
@@ -297,7 +324,7 @@ class _Group extends StatelessWidget {
         Expanded(
           child: DsButton(
             type: type,
-            text: 'Loading',
+            text: '',
             state: .loading,
             isDanger: isDanger,
           ),

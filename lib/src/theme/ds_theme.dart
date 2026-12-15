@@ -17,8 +17,7 @@ part 'ds_theme_widget.dart';
 class DsTheme({
   Color? brand1,
   final Color? brand2,
-  final ColorGrades? background,
-  final DsThemeComponents? components,
+  final DsThemeComponents? _components,
 }) {
   final Color brand1 = brand1 ?? brand1K;
 
@@ -68,23 +67,9 @@ class DsThemeEffective({
         components ?? DsThemeComponentsEffective.defaults(configs);
   }
 
-  final ColorGradesEffective background =
-      background ?? DsThemeEffective.backgroundK[brightness]!;
+  ColorGradesEffective get background => components.scaffold.background;
 
   late final DsThemeComponentsEffective components;
-
-  static final backgroundK = {
-    Brightness.light: ColorGradesEffective(
-      primary: Color.fromARGB(255, 255, 255, 255),
-      secondary: Color.fromARGB(255, 226, 226, 226),
-      tertiary: Color.fromARGB(255, 215, 215, 215),
-    ),
-    Brightness.dark: ColorGradesEffective(
-      primary: Color.fromARGB(255, 30, 30, 30),
-      secondary: Color.fromARGB(255, 40, 40, 40),
-      tertiary: Color.fromARGB(255, 55, 55, 55),
-    ),
-  };
 
   DsThemeEffective copyWith({
     bool? isSystemMode,
@@ -103,8 +88,11 @@ class DsThemeEffective({
   DsThemeEffective mergeWith(DsTheme? other) => DsThemeEffective(
     isSystemMode: isSystemMode,
     brightness: brightness,
-    background: background.mergeWith(brightness, other?.background),
-    components: components.mergeWith(brightness, other?.components),
+    background: background.mergeWith(
+      brightness,
+      other?._components?.scaffold.background,
+    ),
+    components: components.mergeWith(brightness, other?._components),
   );
 }
 

@@ -67,6 +67,10 @@ class DsThemeWidgetState extends State<DsThemeWidget> {
     _theme = DsThemeEffective(
       isSystemMode: mode.isSystem,
       brightness: brightness,
+      background: _parentTheme?.background,
+      brand1: _parentTheme?.brand1 ?? DsTheme.brand1K,
+      brand2: _parentTheme?.brand2,
+      components: _parentTheme?.components,
     ).mergeWith(widget.theme);
   }
 
