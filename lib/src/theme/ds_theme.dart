@@ -1,3 +1,5 @@
+// ignore_for_file: overridden_fields
+
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -15,24 +17,20 @@ export 'package:ds_well/src/theme/ds_theme_preview.dart';
 part 'ds_theme_widget.dart';
 
 class DsTheme({
-  Color? brand1,
-  final Color? brand2,
-  final DsThemeComponents? _components,
-  final DsThemeGeneralColors? _colors,
+  final DsThemeGeneralColors? colors,
+  final DsThemeComponents? components,
 }) {
-  final Color brand1 = brand1 ?? brand1K;
-
   static const brand1K = Color.fromARGB(255, 0, 87, 157);
 
   static void setAppearance({
     required BuildContext context,
-    Brightness? platformBrightness,
     DsThemeMode? mode,
+    bool root = true,
   }) {
-    context.findRootAncestorStateOfType<DsThemeWidgetState>()?._setAppearance(
-      platformBrightness: platformBrightness,
-      mode: mode,
-    );
+    final state = root
+        ? context.findRootAncestorStateOfType<_DsThemeWidgetState>()
+        : context.findAncestorStateOfType<_DsThemeWidgetState>();
+    if (mode != null) state?._notifier._setMode(mode);
   }
 
   static DsThemeEffective of(
@@ -44,9 +42,10 @@ class DsTheme({
         ? context.dependOnInheritedWidgetOfExactType<_InheritedNotifier>()
         : context.getInheritedWidgetOfExactType<_InheritedNotifier>();
     final themeWidget = root
-        ? context.findRootAncestorStateOfType<DsThemeWidgetState>()
-        : context.findAncestorStateOfType<DsThemeWidgetState>();
-    return themeWidget?._theme ??
+        ? context.findRootAncestorStateOfType<_DsThemeWidgetState>()
+        : context.findAncestorStateOfType<_DsThemeWidgetState>();
+    assert(themeWidget != null, 'DsThemeWidget not found in the widget tree');
+    return themeWidget?._notifier._theme ??
         DsThemeEffective(
           brightness:
               WidgetsBinding.instance.platformDispatcher.platformBrightness,
@@ -57,21 +56,27 @@ class DsTheme({
 class DsThemeEffective({
   final Brightness brightness = .light,
   final bool isSystemMode = false,
-  final Color brand1 = DsTheme.brand1K,
-  final Color? brand2,
-  // ColorGradesEffective? background,
   DsThemeComponentsEffective? components,
   DsThemeGeneralColorsEffective? colors,
-}) {
+}) extends DsTheme {
   this {
-    final configs = (brand1: brand1, brand2: brand2, brightness: brightness);
+    this.colors = colors ?? DsThemeGeneralColorsEffective.defaults(brightness);
+    _configs = (
+      brand1: this.colors.brand1,
+      brand2: this.colors.brand2,
+      brightness: brightness,
+    );
     this.components =
-        components ?? DsThemeComponentsEffective.defaults(configs);
-    this.colors = colors ?? DsThemeGeneralColorsEffective.defaults(configs);
+        components ?? DsThemeComponentsEffective.defaults(_configs);
   }
 
+  @override
   late final DsThemeComponentsEffective components;
+
+  @override
   late final DsThemeGeneralColorsEffective colors;
+
+  late final ({Color brand1, Color? brand2, Brightness brightness}) _configs;
 
   DsThemeEffective copyWith({
     bool? isSystemMode,
@@ -85,19 +90,19 @@ class DsThemeEffective({
     return DsThemeEffective(
       brightness: brightness ?? this.brightness,
       isSystemMode: isSystemMode ?? this.isSystemMode,
-      brand1: brand1 ?? this.brand1,
-      brand2: brand2 ?? this.brand2,
       colors: colors ?? this.colors,
       components: components ?? this.components,
     );
   }
 
-  DsThemeEffective mergeWith(DsTheme? other) => DsThemeEffective(
-    isSystemMode: isSystemMode,
-    brightness: brightness,
-    components: components.mergeWith(brightness, other?._components),
-    colors: colors.mergeWith(brightness, other?._colors),
-  );
+  DsThemeEffective mergeWith(DsTheme? other) {
+    return DsThemeEffective(
+      isSystemMode: isSystemMode,
+      brightness: brightness,
+      colors: colors.mergeWith(brightness, other?.colors),
+      components: components.mergeWith(brightness, other?.components),
+    );
+  }
 }
 
 class const DsThemeColors({
@@ -130,31 +135,40 @@ extension DsThemeModeExt on DsThemeMode? {
 }
 
 class DsThemeGeneralColors({
+  final Color? brand1,
+  final Color? brand2,
   final ColorGrades? background,
-  final DsThemeColors? alert,
-});
+  final DsThemeColors? _alert,
+}) {
+  Color? get alert => null;
+}
 
 class DsThemeGeneralColorsEffective({
-  required final ColorGradesEffective background,
-  required final Color alert,
-}) {
+  @override required final ColorGradesEffective background,
+  @override required final Color alert,
+  @override required final Color brand1,
+  @override required final Color? brand2,
+}) extends DsThemeGeneralColors {
   //
-  static DsThemeGeneralColorsEffective defaults(
-    ({Color brand1, Color? brand2, Brightness brightness}) configs,
-  ) => DsThemeGeneralColorsEffective(
-    background: backgroundK[configs.brightness]!,
-    alert: switch (configs.brightness) {
-      .light => Color.fromARGB(255, 255, 0, 0),
-      .dark => Color.fromARGB(255, 255, 0, 0),
-    },
-  );
+  static DsThemeGeneralColorsEffective defaults(Brightness brightness) =>
+      DsThemeGeneralColorsEffective(
+        brand1: DsTheme.brand1K,
+        brand2: null,
+        background: backgroundK[brightness]!,
+        alert: switch (brightness) {
+          .light => Color.fromARGB(255, 255, 0, 0),
+          .dark => Color.fromARGB(255, 255, 0, 0),
+        },
+      );
 
   DsThemeGeneralColorsEffective mergeWith(
     Brightness brightness,
     DsThemeGeneralColors? other,
   ) => DsThemeGeneralColorsEffective(
+    brand1: other?.brand1 ?? brand1,
+    brand2: other?.brand2 ?? brand2,
     background: background.mergeWith(brightness, other?.background),
-    alert: (other?.alert / brightness) ?? alert,
+    alert: (other?._alert / brightness) ?? other?.alert ?? alert,
   );
 
   static final backgroundK = {

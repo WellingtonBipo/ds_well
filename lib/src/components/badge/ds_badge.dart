@@ -69,7 +69,7 @@ class DsBadge extends StatelessWidget {
         text,
         textScaleFactor: 1,
         style: _badgeTextStyle,
-        color: textColor ?? theme.components.text.foregroundBy(background),
+        color: textColor ?? theme.components.text.foregroundOn(background),
       ),
     );
     final halfHeight = -(size.height / 2);

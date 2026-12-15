@@ -1,3 +1,5 @@
+// ignore_for_file: overridden_fields
+
 import 'package:ds_well/src/utils/color_extension.dart';
 import 'package:flutter/widgets.dart';
 
@@ -8,10 +10,10 @@ class const DsIconButtonTheme({
 });
 
 class DsIconButtonThemeEffective({
-  required final Color color,
-  final double size = 22,
-  final EdgeInsets padding = const EdgeInsets.all(14),
-}) {
+  @override required final Color color,
+  @override final double size = 22,
+  @override final EdgeInsets padding = const EdgeInsets.all(14),
+}) extends DsIconButtonTheme {
   //
   static DsIconButtonThemeEffective defaults(
     ({Color brand1, Color? brand2, Brightness brightness}) configs,

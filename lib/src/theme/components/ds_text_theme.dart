@@ -1,3 +1,5 @@
+// ignore_for_file: overridden_fields
+
 import 'package:ds_well/src/components/text/ds_text_style.dart';
 import 'package:ds_well/src/theme/ds_theme.dart';
 import 'package:flutter/widgets.dart';
@@ -10,10 +12,11 @@ class const DsTextTheme({
 });
 
 class DsTextThemeEffective({
-  final DsThemeColorsLuminance? _foreground,
-  final DsTextStyle style = DsTextStyle.body,
+  @override final DsThemeColorsLuminance? foreground,
+  @override final DsTextStyle style = DsTextStyle.body,
   ColorGradesEffective? grades,
-}) {
+}) extends DsTextTheme {
+  @override
   final ColorGradesEffective grades =
       grades ?? defaults[Brightness.light]!.grades;
 
@@ -41,12 +44,12 @@ class DsTextThemeEffective({
   DsTextThemeEffective mergeWith(Brightness brightness, DsTextTheme? other) =>
       DsTextThemeEffective(
         style: other?.style ?? style,
-        foreground: other?.foreground ?? _foreground,
+        foreground: other?.foreground ?? foreground,
         grades: grades.mergeWith(brightness, other?.grades),
       );
 
-  Color foregroundBy(Color v) => v.computeLuminance().let(
-    (e) => (_foreground?.values ?? _foregroundK.values)._byBrightness(e)!,
+  Color foregroundOn(Color v) => v.computeLuminance().let(
+    (e) => (foreground?.values ?? _foregroundK.values)._byBrightness(e)!,
   );
 }
 

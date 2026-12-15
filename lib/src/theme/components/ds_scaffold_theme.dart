@@ -1,3 +1,5 @@
+// ignore_for_file: overridden_fields
+
 import 'package:ds_well/src/components/button/ds_button.dart';
 import 'package:ds_well/src/components/text/ds_text_style.dart';
 import 'package:ds_well/src/theme/components/ds_text_theme.dart';
@@ -13,13 +15,13 @@ class const DsScaffoldTheme({
 });
 
 class DsScaffoldThemeEffective({
-  required final Color appBarBackground,
-  required final DsTextStyle appBarTextStyle,
-  required final Color appBarTextColor,
-  final bool ignoreTap = true,
-  final DsScaffoldLoadingType loadingType = .bodyOverlay,
-  final DsButtonType bottomButtonTypeWhenLoading = .filled,
-}) {
+  @override required final Color appBarBackground,
+  @override required final DsTextStyle appBarTextStyle,
+  @override required final Color appBarTextColor,
+  @override final bool ignoreTap = true,
+  @override final DsScaffoldLoadingType loadingType = .bodyOverlay,
+  @override final DsButtonType bottomButtonTypeWhenLoading = .filled,
+}) extends DsScaffoldTheme {
   //
   static DsScaffoldThemeEffective defaults(
     ({Color brand1, Color? brand2, Brightness brightness}) configs,

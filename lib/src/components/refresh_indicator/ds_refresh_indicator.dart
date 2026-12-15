@@ -190,7 +190,7 @@ class _IndicatorState extends State<_Indicator>
               child: CircularProgressIndicator(
                 strokeWidth: _strokeWidth,
                 value: _isLoading.value ? null : offsetPos / _displacement,
-                color: DsTheme.of(context).brand1,
+                color: DsTheme.of(context).colors.brand1,
               ),
             ),
           ),

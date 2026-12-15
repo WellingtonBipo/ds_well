@@ -1,3 +1,5 @@
+// ignore_for_file: overridden_fields
+
 import 'dart:ui';
 
 import 'package:ds_well/src/theme/components/ds_button_theme.dart';
@@ -33,16 +35,16 @@ class const DsThemeComponents({
 });
 
 class const DsThemeComponentsEffective({
-  required final DsTextThemeEffective text,
-  required final DsButtonThemeEffective button,
-  required final DsIconButtonThemeEffective iconButton,
-  required final DsSwitchThemeEffective switchBtn,
-  required final DsLoadingThemeEffective loading,
-  required final DsCheckBoxThemeEffective checkBox,
-  required final DsPickerThemeEffective picker,
-  required final DsScaffoldThemeEffective scaffold,
-  required final DsDatePickerThemeEffective datePicker,
-}) {
+  @override required final DsTextThemeEffective text,
+  @override required final DsButtonThemeEffective button,
+  @override required final DsIconButtonThemeEffective iconButton,
+  @override required final DsSwitchThemeEffective switchBtn,
+  @override required final DsLoadingThemeEffective loading,
+  @override required final DsCheckBoxThemeEffective checkBox,
+  @override required final DsPickerThemeEffective picker,
+  @override required final DsScaffoldThemeEffective scaffold,
+  @override required final DsDatePickerThemeEffective datePicker,
+}) extends DsThemeComponents {
   //
   static DsThemeComponentsEffective defaults(
     ({Color brand1, Color? brand2, Brightness brightness}) configs,

@@ -1,8 +1,5 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
-
 import 'package:ds_well/ds_well.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter/widget_previews.dart';
 import 'package:utils_well/utils_well.dart';
 
@@ -34,6 +31,8 @@ final class const DsThemePreview({
     return b.build();
   }
 
+  // var _count = 0;
+
   Widget _wrapper(Widget child) {
     return Container(
       clipBehavior: .hardEdge,
@@ -43,20 +42,12 @@ final class const DsThemePreview({
       ),
       child: DsThemeWidget(
         mode: mode,
-        builder: (context) {
-          return _Layout(
-            minWidth,
-            MediaQuery //
-                .sizeOf(context)
-                .let((w) => Size(w.width - 100, w.height)),
-            child: Container(
-              width: minWidth,
-              padding: const EdgeInsets.all(8),
-              color: DsTheme.of(context).colors.background.primary,
-              child: child,
-            ),
-          );
-        },
+        builder: (context) => Container(
+          width: minWidth,
+          padding: const EdgeInsets.all(8),
+          color: DsTheme.of(context).colors.background.primary,
+          child: child,
+        ),
       ),
     );
   }
@@ -74,76 +65,18 @@ final class const DsThemePreview({
   }
 }
 
-class const _Layout(
-  final double? minWidth,
-  final Size mediaQuerySize, {
-  super.child,
-}) extends SingleChildRenderObjectWidget {
-  @override
-  _RenderLayout createRenderObject(BuildContext context) =>
-      _RenderLayout(minWidth, mediaQuerySize);
-
-  @override
-  void updateRenderObject(
-    BuildContext context,
-    covariant _RenderLayout renderObject,
-  ) {
-    if (renderObject.mqSize == mediaQuerySize) return;
-    renderObject.mqSize = mediaQuerySize;
-    renderObject.markNeedsLayout();
-  }
-}
-
-class _RenderLayout(final double? minWidth, this.mqSize)
-    extends RenderShiftedBox {
-  this : super(null);
-
-  Size mqSize;
-
-  @override
-  void performLayout() {
-    var constraints = this.constraints;
-    var maxWidth = constraints.maxWidth;
-    var maxHeight = constraints.maxHeight;
-
-    if (child == null) return constraints.smallest.let((s) => size = s);
-
-    final Size(width: w, height: h) = mqSize;
-    final viewConstraints = BoxConstraints(
-      maxWidth: minWidth ?? w,
-      maxHeight: h,
-    );
-    final dryS = child!.getDryLayout(viewConstraints);
-
-    if (!constraints.hasBoundedWidth) {
-      maxWidth = dryS.width >= w ? w : dryS.width;
-    }
-
-    if (!constraints.hasBoundedHeight) {
-      final childHeight = child!.getMaxIntrinsicHeight(dryS.width);
-      maxHeight = childHeight.isInfinite ? h : childHeight;
-    }
-
-    constraints = BoxConstraints(maxWidth: maxWidth, maxHeight: maxHeight);
-
-    child!.layout(constraints, parentUsesSize: true);
-    size = constraints.constrain(child!.size);
-  }
-}
-
-@DsThemePreviewMulti(
-  group: 'DsThemePreview',
-  previews: [
-    DsThemePreview(mode: .light),
-    DsThemePreview(mode: .dark),
-  ],
-)
+@DsThemePreviewMulti(group: 'DsThemePreview')
 WidgetBuilder dsThemePreview() =>
     (context) => Column(
       mainAxisSize: .min,
       children: [
         DsThemeWidget(
-          child: DsText('theme'),
+          builder: (context) {
+            final t = DsTheme.of(context);
+            return DsText(
+              'isSystemMode = ${t.isSystemMode}, brightness = ${t.brightness.name}',
+            );
+          },
         ),
         DsThemeWidget(
           mode: .light,
@@ -186,6 +119,7 @@ base class const DsThemePreviewMulti({
 }) extends MultiPreview {
   //
   static const previewsK = [
+    DsThemePreview(mode: .system),
     DsThemePreview(mode: .light),
     DsThemePreview(mode: .dark),
   ];
@@ -194,8 +128,8 @@ base class const DsThemePreviewMulti({
   List<DsThemePreview> get previews {
     return _previews.mapToList(
       (e, i) => e.copyWith(
+        name: (null,),
         group: (group,),
-        mode: (null,),
       ),
     );
   }

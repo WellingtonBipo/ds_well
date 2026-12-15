@@ -1,3 +1,5 @@
+// ignore_for_file: overridden_fields
+
 import 'package:ds_well/src/utils/color_extension.dart';
 import 'package:flutter/widgets.dart';
 
@@ -8,10 +10,10 @@ class const DsCheckBoxTheme({
 });
 
 class DsCheckBoxThemeEffective({
-  required final Color active,
-  final Color? check,
-  required final Color border,
-}) {
+  @override required final Color active,
+  @override final Color? check,
+  @override required final Color border,
+}) extends DsCheckBoxTheme {
   //
   static DsCheckBoxThemeEffective defaults(
     ({Color brand1, Color? brand2, Brightness brightness}) configs,

@@ -1,3 +1,5 @@
+// ignore_for_file: overridden_fields
+
 import 'package:flutter/widgets.dart';
 import 'package:ds_well/src/components/date_picker/ds_date_picker.dart'
     show DsThemeDateLayout;
@@ -10,11 +12,11 @@ class const DsDatePickerTheme({
 });
 
 class const DsDatePickerThemeEffective({
-  required final String year,
-  required final String month,
-  required final String day,
-  required final DsThemeDateLayout layout,
-}) {
+  @override required final String year,
+  @override required final String month,
+  @override required final String day,
+  @override required final DsThemeDateLayout layout,
+}) extends DsDatePickerTheme {
   static DsDatePickerThemeEffective defaults(
     ({Color brand1, Color? brand2, Brightness brightness}) configs,
   ) {

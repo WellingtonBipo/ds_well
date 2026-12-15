@@ -11,7 +11,7 @@ class const ColorGradesEffective({
   required final Color primary,
   required final Color secondary,
   required final Color tertiary,
-}) {
+}) extends ColorGrades {
   factory merge(
     Brightness brightness,
     ColorGrades? a,
@@ -37,9 +37,9 @@ class const ColorGradesEffective({
     ColorGrades? other,
   ) {
     return ColorGradesEffective(
-      primary: other?._primary / brightness ?? primary,
-      secondary: other?._secondary / brightness ?? secondary,
-      tertiary: other?._tertiary / brightness ?? tertiary,
+      primary: (other?._primary / brightness) ?? primary,
+      secondary: (other?._secondary / brightness) ?? secondary,
+      tertiary: (other?._tertiary / brightness) ?? tertiary,
     );
   }
 
@@ -48,6 +48,23 @@ class const ColorGradesEffective({
     .secondary => secondary,
     .tertiary => tertiary,
   };
+
+  ColorGrades? toTheme(Brightness brightness) {
+    return ColorGrades(
+      primary: DsThemeColors(
+        light: brightness == .light ? primary : null,
+        dark: brightness == .dark ? primary : null,
+      ),
+      secondary: DsThemeColors(
+        light: brightness == .light ? secondary : null,
+        dark: brightness == .dark ? secondary : null,
+      ),
+      tertiary: DsThemeColors(
+        light: brightness == .light ? tertiary : null,
+        dark: brightness == .dark ? tertiary : null,
+      ),
+    );
+  }
 }
 
 enum ColorGrade { primary, secondary, tertiary }

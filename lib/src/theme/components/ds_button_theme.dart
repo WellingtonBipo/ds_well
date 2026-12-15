@@ -1,3 +1,5 @@
+// ignore_for_file: overridden_fields
+
 import 'package:ds_well/src/utils/color_extension.dart';
 import 'package:flutter/widgets.dart';
 
@@ -19,21 +21,21 @@ class const DsButtonTheme({
 });
 
 class const DsButtonThemeEffective({
-  required final Color text,
-  required final Color textDisabled,
-  required final Color textDanger,
-  required final Color textDangerDisabled,
-  required final Color filledText,
-  required final Color filled,
-  required final Color filledDisabled,
-  required final Color filledDanger,
-  required final Color filledDangerDisabled,
-  required final Color outlined,
-  required final Color outlinedDisabled,
-  required final Color outlinedDanger,
-  required final Color outlinedDangerDisabled,
-  required final Color loading,
-}) {
+  @override required final Color text,
+  @override required final Color textDisabled,
+  @override required final Color textDanger,
+  @override required final Color textDangerDisabled,
+  @override required final Color filledText,
+  @override required final Color filled,
+  @override required final Color filledDisabled,
+  @override required final Color filledDanger,
+  @override required final Color filledDangerDisabled,
+  @override required final Color outlined,
+  @override required final Color outlinedDisabled,
+  @override required final Color outlinedDanger,
+  @override required final Color outlinedDangerDisabled,
+  @override required final Color loading,
+}) extends DsButtonTheme {
   static DsButtonThemeEffective defaults(
     ({Color brand1, Color? brand2, Brightness brightness}) configs,
   ) {

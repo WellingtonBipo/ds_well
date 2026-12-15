@@ -1,3 +1,5 @@
+// ignore_for_file: overridden_fields
+
 import 'package:ds_well/src/utils/color_extension.dart';
 import 'package:flutter/widgets.dart';
 
@@ -8,10 +10,10 @@ class const DsLoadingTheme({
 });
 
 class DsLoadingThemeEffective({
-  required final Color color,
-  required final Color overlayColor,
-  final WidgetBuilder? builder,
-}) {
+  @override required final Color color,
+  @override required final Color overlayColor,
+  @override final WidgetBuilder? builder,
+}) extends DsLoadingTheme {
   //
   static DsLoadingThemeEffective defaults(
     ({Color brand1, Color? brand2, Brightness brightness}) configs,
