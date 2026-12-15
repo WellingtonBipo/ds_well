@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:ds_well/src/theme/components/ds_button_theme.dart';
 import 'package:ds_well/src/theme/components/ds_check_box_theme.dart';
+import 'package:ds_well/src/theme/components/ds_date_picker_theme.dart';
 import 'package:ds_well/src/theme/components/ds_icon_button_theme.dart';
 import 'package:ds_well/src/theme/components/ds_loading_theme.dart';
 import 'package:ds_well/src/theme/components/ds_picker_theme.dart';
@@ -11,6 +12,7 @@ import 'package:ds_well/src/theme/components/ds_text_theme.dart';
 
 export 'package:ds_well/src/theme/components/ds_button_theme.dart';
 export 'package:ds_well/src/theme/components/ds_check_box_theme.dart';
+export 'package:ds_well/src/theme/components/ds_date_picker_theme.dart';
 export 'package:ds_well/src/theme/components/ds_icon_button_theme.dart';
 export 'package:ds_well/src/theme/components/ds_loading_theme.dart';
 export 'package:ds_well/src/theme/components/ds_picker_theme.dart';
@@ -27,6 +29,7 @@ class const DsThemeComponents({
   final DsCheckBoxTheme checkBox = const DsCheckBoxTheme(),
   final DsPickerTheme picker = const DsPickerTheme(),
   final DsScaffoldTheme scaffold = const DsScaffoldTheme(),
+  final DsDatePickerTheme datePicker = const DsDatePickerTheme(),
 });
 
 class const DsThemeComponentsEffective({
@@ -38,6 +41,7 @@ class const DsThemeComponentsEffective({
   required final DsCheckBoxThemeEffective checkBox,
   required final DsPickerThemeEffective picker,
   required final DsScaffoldThemeEffective scaffold,
+  required final DsDatePickerThemeEffective datePicker,
 }) {
   //
   static DsThemeComponentsEffective defaults(
@@ -53,6 +57,7 @@ class const DsThemeComponentsEffective({
         checkBox: DsCheckBoxThemeEffective.defaults(configs),
         picker: DsPickerThemeEffective.defaults(configs),
         scaffold: DsScaffoldThemeEffective.defaults(configs),
+        datePicker: DsDatePickerThemeEffective.defaults(configs),
       ),
   }[configs.brightness]!;
 
@@ -68,5 +73,6 @@ class const DsThemeComponentsEffective({
     checkBox: checkBox.mergeWith(components?.checkBox),
     picker: picker.mergeWith(components?.picker),
     scaffold: scaffold.mergeWith(brightness, components?.scaffold),
+    datePicker: datePicker.mergeWith(components?.datePicker),
   );
 }

@@ -20,6 +20,7 @@ class DsCheckBox extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = DsTheme.of(context);
     final isActive = onChanged != null;
+    final background = theme.colors.background;
     return Material(
       color: Color.fromARGB(0, 0, 0, 0),
       child: Checkbox(
@@ -29,10 +30,10 @@ class DsCheckBox extends StatelessWidget {
         activeColor: isActive
             ? theme.components.checkBox.active
             : switch (theme.brightness) {
-                .light => theme.background.tertiary.changeTune(0.8),
-                .dark => theme.background.tertiary.changeTune(1.8),
+                .light => background.tertiary.changeTune(0.8),
+                .dark => background.tertiary.changeTune(1.8),
               },
-        checkColor: theme.components.checkBox.check ?? theme.background.primary,
+        checkColor: theme.components.checkBox.check ?? background.primary,
         visualDensity: VisualDensity(
           horizontal: VisualDensity.minimumDensity,
           vertical: VisualDensity.minimumDensity,
@@ -40,10 +41,10 @@ class DsCheckBox extends StatelessWidget {
         side: BorderSide(
           width: 1.6,
           color: !isActive
-              ? theme.background.tertiary
+              ? background.tertiary
               : switch (theme.brightness) {
-                  .light => theme.background.tertiary.changeTune(0.6),
-                  .dark => theme.background.tertiary.changeTune(3),
+                  .light => background.tertiary.changeTune(0.6),
+                  .dark => background.tertiary.changeTune(3),
                 },
         ),
       ),

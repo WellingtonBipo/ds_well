@@ -17,6 +17,7 @@ class DsText extends StatelessWidget {
     this.maxLines,
     this.style,
     this.state,
+    this.textScaleFactor,
     super.key,
   }) : data = data ?? '',
        overflow =
@@ -33,6 +34,7 @@ class DsText extends StatelessWidget {
     this.maxLines,
     this.style,
     this.state,
+    this.textScaleFactor,
     super.key,
   }) : overflow =
            overflow ?? ((softWrap ?? false) ? TextOverflow.ellipsis : null),
@@ -49,6 +51,7 @@ class DsText extends StatelessWidget {
   final TextAlign? textAlign;
   final int? maxLines;
   final DsTextState? state;
+  final double? textScaleFactor;
 
   @override
   Widget build(BuildContext context) {
@@ -61,6 +64,7 @@ class DsText extends StatelessWidget {
         overflow: overflow,
         textAlign: textAlign,
         style: _toTextStyle(context),
+        textScaler: textScaleFactor?.let(TextScaler.linear),
         maxLines: maxLines,
       );
     }
@@ -79,6 +83,7 @@ class DsText extends StatelessWidget {
         overflow: overflow,
         textAlign: textAlign,
         maxLines: maxLines,
+        textScaler: textScaleFactor?.let(TextScaler.linear),
         style: _toTextStyle(context),
       );
     }
@@ -119,8 +124,7 @@ WidgetBuilder dsTextPreview() =>
         DsText('Text', style: .title1),
         DsText('Text', style: .title1, state: .loading),
         DsText(
-          List.generate(10, (i) => 'a' * (i + 1)).join(' '),
-          style: .title1,
+          List.generate(20, (i) => 'a' * (i + 1)).join(' '),
           overflow: .ellipsis,
           maxLines: 2,
           textAlign: .right,

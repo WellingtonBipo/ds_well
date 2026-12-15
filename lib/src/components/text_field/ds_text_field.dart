@@ -1,14 +1,17 @@
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show CupertinoTextField, CupertinoIcons;
+import 'package:easy_mask/easy_mask.dart';
+
 import 'package:ds_well/src/components/button/ds_button.dart';
 import 'package:ds_well/src/components/icon_button/ds_icon_button.dart';
+import 'package:ds_well/src/components/loading/ds_loading.dart';
 import 'package:ds_well/src/components/shimmer/ds_shimmer.dart';
 import 'package:ds_well/src/components/text/ds_text.dart';
 import 'package:ds_well/src/components/text/ds_text_style.dart';
 import 'package:ds_well/src/theme/ds_theme.dart';
-import 'package:easy_mask/easy_mask.dart';
-import 'package:cupertino_ui/cupertino_ui.dart'
-    show CupertinoTextField, CupertinoIcons;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:utils_well/utils_well.dart';
 
 class const DsTextField({
   final String? label,
@@ -30,11 +33,12 @@ class const DsTextField({
   final bool readOnly = false,
   final bool enableSuggestions = true,
   final bool loading = false,
+  final bool isSearch = false,
+  final Future<Null> Function(String v)? onDebounce,
+  final int debounceMilliseconds = 500,
   super.key,
 }) extends StatefulWidget {
-  static final kLabelStyle = DsTextStyle.subHeadline.copyWith(
-    fontWeight: .w500,
-  );
+  static final kLabelStyle = DsTextStyle.subHeadline.medium;
 
   static const kTextStyle = DsTextStyle.body;
 
@@ -47,6 +51,11 @@ class const DsTextField({
 class _DsTextFieldState extends State<DsTextField> {
   late final _obscureController = ValueNotifier(widget.obscureTextInitial);
 
+  late final _debounce = Debouncer(
+    milliseconds: widget.debounceMilliseconds,
+    action: () => widget.onDebounce?.call(_controller.text),
+  );
+
   late TextEditingController _controller;
 
   @override
@@ -58,8 +67,14 @@ class _DsTextFieldState extends State<DsTextField> {
   @override
   void dispose() {
     if (_controller is _TextEditingController) _controller.dispose();
+    _debounce.cancel();
     _obscureController.dispose();
     super.dispose();
+  }
+
+  void _onChanged(String value) {
+    widget.onChanged?.call(value);
+    _debounce.run();
   }
 
   @override
@@ -85,7 +100,7 @@ class _DsTextFieldState extends State<DsTextField> {
               onTap: widget.onTap,
               keyboardType: widget.keyboardType,
               keyboardAppearance: theme.brightness,
-              onChanged: widget.onChanged,
+              onChanged: _onChanged,
               onSubmitted: widget.onSubmitted,
               enableSuggestions: widget.enableSuggestions,
               autocorrect: widget.enableSuggestions,
@@ -95,10 +110,23 @@ class _DsTextFieldState extends State<DsTextField> {
               minLines: widget.minLines,
               maxLines: widget.maxLines,
               obscureText: obscureText ?? false,
+              prefix: !widget.isSearch
+                  ? null
+                  : Padding(
+                      padding: .only(left: _prefixPaddingLeft),
+                      child: Icon(
+                        CupertinoIcons.search,
+                        color: _Suffix._iconColor(context),
+                      ),
+                    ),
               suffix: widget.readOnly || !widget.enabled || widget.loading
                   ? null
                   : _Suffix(() => this),
-              padding: DsTextField.kPadding,
+              padding: DsTextField.kPadding.copyWith(
+                left: widget.isSearch
+                    ? _prefixPaddingLeft
+                    : DsTextField.kPadding.left,
+              ),
               style: _ts(
                 theme.components.text.grades.primary,
               ),
@@ -111,7 +139,7 @@ class _DsTextFieldState extends State<DsTextField> {
               Positioned.fill(
                 child: Container(
                   alignment: Alignment.centerLeft,
-                  padding: DsTextField.kPadding,
+                  padding: DsTextField.kPadding * 1.1,
                   child: DsShimmer(
                     child: SizedBox(
                       width: double.infinity,
@@ -153,12 +181,17 @@ class _DsTextFieldState extends State<DsTextField> {
         ? color
         : color.withAlpha(100),
   );
+
+  double get _prefixPaddingLeft => DsTextField.kPadding.left * 0.8;
 }
 
 class _Suffix extends StatelessWidget {
   const _Suffix(this._parent);
 
   final _DsTextFieldState Function() _parent;
+
+  static Color _iconColor(BuildContext context) =>
+      DsTheme.of(context).components.text.grades.primary.withAlpha(190);
 
   static EdgeInsets get padding {
     const p = DsTextField.kPadding;
@@ -182,8 +215,7 @@ class _Suffix extends StatelessWidget {
         final showClear = parent._controller.text.isNotEmpty;
         final obscureText = parent._obscureController.value;
         if (!showClear && obscureText == null) return const SizedBox.shrink();
-        final theme = DsTheme.of(context);
-        final color = theme.components.text.grades.primary.withAlpha(190);
+        final color = _iconColor(context);
         const style = DsTextField.kTextStyle;
         final fontSize = style.fontSize;
         final textScaler = MediaQuery.textScalerOf(context);
@@ -199,7 +231,7 @@ class _Suffix extends StatelessWidget {
                   padding: padding,
                   onTap: () {
                     parent._controller.clear();
-                    parent.widget.onChanged?.call('');
+                    parent._onChanged('');
                   },
                 ),
               if (obscureText != null)
@@ -381,6 +413,17 @@ Widget dsTextFieldPreview() {
         obscureTextInitial: true,
         controller: .new(text: 'password'),
       ),
+      DsTextField(
+        isSearch: true,
+        hintText: 'Search',
+        onDebounce: (v) async {
+          DsLoading.show(true);
+          await Future.delayed(const Duration(milliseconds: 1000));
+          DsLoading.show(false);
+        },
+      ),
     ],
   );
 }
+
+// cSpell: ignore yyyyddmm

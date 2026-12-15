@@ -20,9 +20,9 @@ import 'package:utils_well/utils_well.dart';
 /// | Helper        | Caption 1    | 12 pt    | Labels / notes    |
 /// | Helper        | Caption 2    | 11 pt    | Very small text   |
 final class const DsTextStyle(
-  final double fontSize,
-  final FontWeight fontWeight,
-) {
+  double fontSize,
+  FontWeight fontWeight,
+) extends TextStyle {
   static const title1 = DsTextStyle(24, .w600);
   static const title2 = DsTextStyle(20, .w600);
   static const title3 = DsTextStyle(18, .w600);
@@ -35,6 +35,30 @@ final class const DsTextStyle(
   static const footnote = DsTextStyle(12, .w400);
   static const caption1 = DsTextStyle(11, .w400);
   static const caption2 = DsTextStyle(10, .w400);
+
+  this
+    : super(
+        // fontFamily: 'SF Pro',
+        fontSize: fontSize,
+        fontWeight: fontWeight,
+      );
+
+  @override
+  double get fontSize => super.fontSize!;
+
+  @override
+  FontWeight get fontWeight => super.fontWeight!;
+
+  DsTextStyle get bold => DsTextStyle(fontSize, .w700);
+
+  DsTextStyle get semibold => DsTextStyle(fontSize, .w600);
+
+  DsTextStyle get medium => DsTextStyle(fontSize, .w500);
+
+  DsTextStyle scaleSize(double factor) =>
+      DsTextStyle(fontSize * factor, fontWeight);
+
+  DsTextStyle operator *(double factor) => scaleSize(factor);
 
   Size textWidgetSize(
     BuildContext context, {
@@ -60,32 +84,27 @@ final class const DsTextStyle(
     textScaler: textScaler,
   );
 
-  TextStyle toTextStyle() => TextStyle(
-    fontSize: fontSize,
-    fontWeight: fontWeight,
-  );
-
-  TextStyle _toTextStyle() => toTextStyle().copyWith(decoration: .none);
-
-  DsTextStyle copyWith({FontWeight? fontWeight}) => DsTextStyle(
-    fontSize,
-    fontWeight ?? this.fontWeight,
-  );
+  TextStyle _toTextStyle() => copyWith(decoration: .none);
 }
 
 @DsThemePreview(group: 'DsTextStyle')
-WidgetBuilder preview() =>
-    (context) => Column(
-      children: [
-        DsText('title1', style: .title1),
-        DsText('title2', style: .title2),
-        DsText('title3', style: .title3),
-        DsText('headline', style: .headline),
-        DsText('body', style: .body),
-        DsText('callout', style: .callout),
-        DsText('subHeadline', style: .subHeadline),
-        DsText('footnote', style: .footnote),
-        DsText('caption1', style: .caption1),
-        DsText('caption2', style: .caption2),
-      ],
-    );
+WidgetBuilder preview() {
+  Widget t(String tx, DsTextStyle s) => DsText(
+    '$tx ${s.fontSize} ${s.fontWeight.toString().split('.').last}',
+    style: s,
+  );
+  return (context) => Column(
+    children: [
+      t('title1', .title1),
+      t('title2', .title2),
+      t('title3', .title3),
+      t('headline', .headline),
+      t('body', .body),
+      t('callout', .callout),
+      t('subHeadline', .subHeadline),
+      t('footnote', .footnote),
+      t('caption1', .caption1),
+      t('caption2', .caption2),
+    ],
+  );
+}

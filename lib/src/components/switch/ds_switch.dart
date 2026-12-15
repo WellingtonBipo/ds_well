@@ -16,11 +16,12 @@ class DsSwitch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = DsTheme.of(context);
+    final background = theme.colors.background;
 
     final transparent = Color.fromARGB(0, 0, 0, 0);
     final thumbEnabledUnselected = switch (theme.brightness) {
-      .light => theme.background.tertiary.changeTune(0.6),
-      .dark => theme.background.tertiary.changeTune(3),
+      .light => background.tertiary.changeTune(0.6),
+      .dark => background.tertiary.changeTune(3),
     };
     return Switch(
       value: value,
@@ -29,22 +30,22 @@ class DsSwitch extends StatelessWidget {
         enabledSelected: theme.components.switchBtn.color,
         enabledUnselected: thumbEnabledUnselected,
         disabledSelected: switch (theme.brightness) {
-          .light => theme.background.tertiary.changeTune(0.8),
-          .dark => theme.background.tertiary.changeTune(1.8),
+          .light => background.tertiary.changeTune(0.8),
+          .dark => background.tertiary.changeTune(1.8),
         },
-        disabledUnselected: theme.background.tertiary,
+        disabledUnselected: background.tertiary,
       ),
       trackColor: _WidgetStateProperty(
         enabledSelected: theme.components.switchBtn.color.withAlpha(130),
         enabledUnselected: transparent,
-        disabledSelected: theme.background.tertiary,
+        disabledSelected: background.tertiary,
         disabledUnselected: transparent,
       ),
       trackOutlineColor: _WidgetStateProperty(
         enabledSelected: transparent,
         enabledUnselected: thumbEnabledUnselected,
         disabledSelected: transparent,
-        disabledUnselected: theme.background.tertiary,
+        disabledUnselected: background.tertiary,
       ),
     );
   }

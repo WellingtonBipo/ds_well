@@ -1,5 +1,6 @@
 import 'package:ds_well/src/components/button/ds_button.dart';
 import 'package:ds_well/src/theme/ds_theme.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart'
     show Theme, CircularProgressIndicator;
 import 'package:flutter/widgets.dart';
@@ -23,15 +24,11 @@ class DsLoading extends StatelessWidget {
   final Color? _backgroundColor;
   final Widget? _child;
 
-  static void show(bool show) => loadingNotifier.value = show;
+  static void show(bool show) => _loadingNotifier.value = show;
 
   @override
   Widget build(BuildContext context) {
-    if (!_show) return _child ?? const SizedBox();
-
-    final child = _loading(context);
-    if (_child == null) return child;
-
+    if (_child == null) return _show ? const _Loading() : const SizedBox();
     return Stack(
       children: [
         _child,
@@ -41,18 +38,20 @@ class DsLoading extends StatelessWidget {
               color:
                   _backgroundColor ??
                   DsTheme.of(context).components.loading.overlayColor,
-              child: child,
+              child: _Loading(),
             ),
           ),
       ],
     );
   }
+}
 
-  Widget _loading(BuildContext context) {
+class const _Loading() extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
     final theme = DsTheme.of(context);
     final customLoading = theme.components.loading.builder;
     if (customLoading != null) return customLoading(context);
-
     return switch (Theme.of(context).platform) {
       .macOS || .iOS => CircularProgressIndicator.adaptive(
         backgroundColor: switch (theme.brightness) {
@@ -67,8 +66,8 @@ class DsLoading extends StatelessWidget {
   }
 }
 
-ValueNotifier<bool> get loadingNotifier => _show;
-final _show = ValueNotifier(false);
+ValueListenable<bool> get loadingNotifier => _loadingNotifier;
+final _loadingNotifier = ValueNotifier(false);
 
 @DsThemePreview(group: 'DsLoading')
 Widget dsLoadingPreview() {

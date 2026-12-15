@@ -1,6 +1,6 @@
 import 'package:ds_well/src/components/icon_button/ds_icon.dart';
 import 'package:ds_well/src/theme/ds_theme.dart';
-import 'package:flutter/cupertino.dart' show CupertinoButton;
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoButton;
 import 'package:material_ui/material_ui.dart'
     show Icons, CircularProgressIndicator;
 import 'package:flutter/widgets.dart';

@@ -167,7 +167,8 @@ class _DsButtonState extends State<DsButton>
 
   void _listenLoading() => setState(() {});
 
-  bool get isEnabled => widget.state == .enabled;
+  bool get isEnabled =>
+      widget.state == .enabled || (widget.state == null && !isLoading);
 
   bool get isLoading {
     if (widget.state != null) return widget.state == .loading;
@@ -317,7 +318,6 @@ class _Group extends StatelessWidget {
           child: DsButton(
             type: type,
             text: 'Enabled',
-            state: .enabled,
             isDanger: isDanger,
           ),
         ),

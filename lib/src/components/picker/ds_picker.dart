@@ -1,8 +1,9 @@
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoPicker;
+import 'package:flutter/widgets.dart';
+
 import 'package:ds_well/src/components/text/ds_text.dart';
 import 'package:ds_well/src/components/text/ds_text_style.dart';
 import 'package:ds_well/src/theme/ds_theme.dart';
-import 'package:flutter/cupertino.dart' show CupertinoPicker;
-import 'package:flutter/widgets.dart';
 
 class const DsPicker<T>({
   required final Iterable<T> items,

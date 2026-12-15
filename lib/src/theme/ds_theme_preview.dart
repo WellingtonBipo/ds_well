@@ -52,7 +52,7 @@ final class const DsThemePreview({
             child: Container(
               width: minWidth,
               padding: const EdgeInsets.all(8),
-              color: DsTheme.of(context).background.primary,
+              color: DsTheme.of(context).colors.background.primary,
               child: child,
             ),
           );

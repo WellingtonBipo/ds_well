@@ -18,6 +18,7 @@ class DsTheme({
   Color? brand1,
   final Color? brand2,
   final DsThemeComponents? _components,
+  final DsThemeGeneralColors? _colors,
 }) {
   final Color brand1 = brand1 ?? brand1K;
 
@@ -58,29 +59,35 @@ class DsThemeEffective({
   final bool isSystemMode = false,
   final Color brand1 = DsTheme.brand1K,
   final Color? brand2,
-  ColorGradesEffective? background,
+  // ColorGradesEffective? background,
   DsThemeComponentsEffective? components,
+  DsThemeGeneralColorsEffective? colors,
 }) {
   this {
     final configs = (brand1: brand1, brand2: brand2, brightness: brightness);
     this.components =
         components ?? DsThemeComponentsEffective.defaults(configs);
+    this.colors = colors ?? DsThemeGeneralColorsEffective.defaults(configs);
   }
 
-  ColorGradesEffective get background => components.scaffold.background;
-
   late final DsThemeComponentsEffective components;
+  late final DsThemeGeneralColorsEffective colors;
 
   DsThemeEffective copyWith({
     bool? isSystemMode,
     Brightness? brightness,
+    Color? brand1,
+    Color? brand2,
     ColorGradesEffective? background,
     DsThemeComponentsEffective? components,
+    DsThemeGeneralColorsEffective? colors,
   }) {
     return DsThemeEffective(
       brightness: brightness ?? this.brightness,
       isSystemMode: isSystemMode ?? this.isSystemMode,
-      background: background ?? this.background,
+      brand1: brand1 ?? this.brand1,
+      brand2: brand2 ?? this.brand2,
+      colors: colors ?? this.colors,
       components: components ?? this.components,
     );
   }
@@ -88,11 +95,8 @@ class DsThemeEffective({
   DsThemeEffective mergeWith(DsTheme? other) => DsThemeEffective(
     isSystemMode: isSystemMode,
     brightness: brightness,
-    background: background.mergeWith(
-      brightness,
-      other?._components?.scaffold.background,
-    ),
     components: components.mergeWith(brightness, other?._components),
+    colors: colors.mergeWith(brightness, other?._colors),
   );
 }
 
@@ -101,6 +105,13 @@ class const DsThemeColors({
   final Color? dark,
 }) {
   const new all(Color? light) : this(light: light, dark: light);
+}
+
+class const DsThemeColorsLuminance([
+  final Map<double, Color> values = const {},
+]) {
+  static DsThemeColorsLuminance all(Color? value) =>
+      DsThemeColorsLuminance({1: ?value});
 }
 
 extension DsThemeColorsExt on DsThemeColors? {
@@ -116,4 +127,46 @@ enum DsThemeMode { system, light, dark }
 
 extension DsThemeModeExt on DsThemeMode? {
   bool get isSystem => this == .system;
+}
+
+class DsThemeGeneralColors({
+  final ColorGrades? background,
+  final DsThemeColors? alert,
+});
+
+class DsThemeGeneralColorsEffective({
+  required final ColorGradesEffective background,
+  required final Color alert,
+}) {
+  //
+  static DsThemeGeneralColorsEffective defaults(
+    ({Color brand1, Color? brand2, Brightness brightness}) configs,
+  ) => DsThemeGeneralColorsEffective(
+    background: backgroundK[configs.brightness]!,
+    alert: switch (configs.brightness) {
+      .light => Color.fromARGB(255, 255, 0, 0),
+      .dark => Color.fromARGB(255, 255, 0, 0),
+    },
+  );
+
+  DsThemeGeneralColorsEffective mergeWith(
+    Brightness brightness,
+    DsThemeGeneralColors? other,
+  ) => DsThemeGeneralColorsEffective(
+    background: background.mergeWith(brightness, other?.background),
+    alert: (other?.alert / brightness) ?? alert,
+  );
+
+  static final backgroundK = {
+    Brightness.light: ColorGradesEffective(
+      primary: Color.fromARGB(255, 255, 255, 255),
+      secondary: Color.fromARGB(255, 226, 226, 226),
+      tertiary: Color.fromARGB(255, 215, 215, 215),
+    ),
+    Brightness.dark: ColorGradesEffective(
+      primary: Color.fromARGB(255, 30, 30, 30),
+      secondary: Color.fromARGB(255, 40, 40, 40),
+      tertiary: Color.fromARGB(255, 55, 55, 55),
+    ),
+  };
 }

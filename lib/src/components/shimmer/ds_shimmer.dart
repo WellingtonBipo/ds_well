@@ -131,7 +131,7 @@ WidgetBuilder dsShimmer() =>
           Container(
             width: DsThemePreview.minWidthK,
             height: 20,
-            color: DsTheme.of(context).background.secondary,
+            color: DsTheme.of(context).colors.background.secondary,
           ),
           Row(
             spacing: 5,
@@ -143,7 +143,7 @@ WidgetBuilder dsShimmer() =>
                     height: 20,
                     width: 20,
                     decoration: BoxDecoration(
-                      color: DsTheme.of(context).background.secondary,
+                      color: DsTheme.of(context).colors.background.secondary,
                       shape: .circle,
                     ),
                   ),

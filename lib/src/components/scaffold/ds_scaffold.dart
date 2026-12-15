@@ -38,7 +38,7 @@ class _DsScaffoldState extends State<DsScaffold> {
       behavior: .opaque,
       onTap: () => primaryFocus?.unfocus(),
       child: ColoredBox(
-        color: DsTheme.of(context).background.primary,
+        color: DsTheme.of(context).colors.background.primary,
         child: Column(
           children: [
             const _AppBar(),
@@ -366,41 +366,33 @@ class const _LoadingBuilder({required final Widget child})
 
 @DsThemePreview(group: 'DsScaffold', minWidth: 400)
 Widget dsScaffoldPreview() {
-  return Builder(
-    builder: (context) {
-      return Container(
-        height: 800,
-        decoration: BoxDecoration(
-          border: .all(color: Color.fromARGB(255, 255, 255, 255)),
-        ),
-        child: DsScaffold(
-          loading: .value(ValueNotifier(true), loadingType: .bottomWidget),
-          appBar: DsAppBar(
-            title: 'Title',
-            backgroundColor: Color.fromARGB(255, 149, 149, 149),
-          ),
-          body: [
-            Expanded(
-              child: Container(
-                // color: Color.fromARGB(255, 216, 216, 216),
-                child: Column(
-                  mainAxisAlignment: .center,
-                  children: [
-                    DsButton.filled(
-                      text: 'Body',
-                      // state: .loading,
-                    ),
-                  ],
-                ),
+  return Container(
+    height: 800,
+    decoration: BoxDecoration(
+      border: .all(color: Color.fromARGB(255, 255, 255, 255)),
+    ),
+    child: DsScaffold(
+      loading: .value(ValueNotifier(true), loadingType: .bottomWidget),
+      appBar: DsAppBar(
+        title: 'Title',
+        backgroundColor: Color.fromARGB(255, 149, 149, 149),
+      ),
+      body: [
+        Expanded(
+          child: Column(
+            mainAxisAlignment: .center,
+            children: [
+              DsButton.filled(
+                text: 'Body',
               ),
-            ),
-          ],
-          bottomWidget: .standard(
-            primaryText: 'Primary Button',
-            secondaryText: 'Secondary Button',
+            ],
           ),
         ),
-      );
-    },
+      ],
+      bottomWidget: .standard(
+        primaryText: 'Primary Button',
+        secondaryText: 'Secondary Button',
+      ),
+    ),
   );
 }
